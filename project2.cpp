@@ -7,15 +7,15 @@
 
 using namespace std;
 
-// --- NEW POLYMORPHIC BASE CLASS ---
+
 class VehicleType
 {
 public:
-    virtual float calculateFair(float dist) = 0; // Pure Virtual Function
+    virtual float calculateFair(float dist) = 0; 
     virtual ~VehicleType() {}
 };
 
-// --- DERIVED CLASSES FOR POLYMORPHISM ---
+
 class MotoType : public VehicleType
 {
     float calculateFair(float dist) override
@@ -101,7 +101,7 @@ class Ride : public Account
     int vehicleChoice;
     float distance, fair;
     string pickup, drop;
-    VehicleType *vPtr = nullptr; // Polymorphic Pointer
+    VehicleType *vPtr = nullptr; 
 
 public:
     int drivers_active() { return rand() % 10 + 1; }
@@ -130,7 +130,6 @@ public:
         cout << "\t\t\t\t\t|";
         cin >> vehicleChoice;
 
-        // Polymorphic assignment
         if (vehicleChoice == 1)
             vPtr = new MotoType();
         else if (vehicleChoice == 2)
@@ -173,17 +172,18 @@ public:
         cout << "\t\t\t\t\t|HOW WAS YOUR EXPERIENCE (1-5): ";
         cin >> stars;
         cout << "\t\t\t\t\t|YOUR REMAINING AMOUNT : " << remainingbal() << endl;
-        delete vPtr; // Clean up polymorphic memory
+        delete vPtr;
     }
 };
 
 int main()
 {
-    srand((unsigned)time(0)); // Seed once at start
+    srand((unsigned)time(0));
     Ride U;
-    U.set_name("Abdullah");
-    U.set_password("abd198");
-    U.set_email("abdullah9000@gmail.com");
+    // Set user details according to your requirement
+    U.set_name("Asadullah");
+    U.set_password("AD123");
+    U.set_email("asad@gmail.com");
     U.set_age(19);
     U.setLogInSignUp();
     U.set_pickup();
